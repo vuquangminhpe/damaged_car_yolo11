@@ -1,0 +1,31 @@
+# Model Configuration
+model:
+  path: "models/best.pt"  # Sử dụng model best.pt đã train từ Colab
+  confidence: 0.1        # Confidence threshold
+  iou_threshold: 0.14      # NMS IoU threshold
+  device: "cpu"           # cuda:0 for GPU, cpu for CPU
+
+# Detection Configuration
+detection:
+  classes:
+    - "Damaged_Bonnet"
+    - "Damaged_Bumper"
+    - "Damaged_Dickey"
+    - "Damaged_Door"
+    - "Damaged_Fender"
+    - "Damaged_Light"
+    - "Damaged_Windshield"
+
+# Comparison Configuration
+comparison:
+  iou_match_threshold: 0.2      # IoU threshold for matching damages
+  position_tolerance: 50        # Pixel tolerance for position matching
+
+# Visualization
+visualization:
+  line_thickness: 2
+  font_scale: 0.5
+  colors:
+    existing_damage: [0, 255, 0]     # Green for existing damages
+    new_damage: [0, 0, 255]          # Red for new damages
+    matched_damage: [255, 255, 0]    # Yellow for matched damages
